@@ -757,6 +757,58 @@ details.ctx summary small{font-size:13px;color:var(--muted);font-weight:400}
 .onb-lang{padding:16px}
 @media (max-width:900px){.bottombar a{font-size:10px;padding:7px 1px}.bottombar a svg{width:21px;height:21px}}
 
+/* ---------- v3: culture challenges ---------- */
+.cc{display:flex;flex-direction:column;gap:14px}
+.cc-head{align-items:flex-start}
+.cc-ic{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:color-mix(in srgb,var(--amber) 18%,var(--surface));flex:none}
+.cc-q{font-size:20px;line-height:1.3}
+.cc .opt[disabled]{cursor:default}
+.cc-why{border-radius:18px;padding:14px 16px;display:flex;flex-direction:column;gap:4px;animation:bubIn .35s cubic-bezier(.2,.9,.3,1.3)}
+.cc-why.ok{background:color-mix(in srgb,var(--ok) 12%,var(--surface));border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.cc-why.bad{background:color-mix(in srgb,var(--amber) 14%,var(--surface));border:1px solid color-mix(in srgb,var(--amber) 40%,transparent)}
+.cc-card{background:linear-gradient(135deg,color-mix(in srgb,var(--amber) 10%,var(--surface)),color-mix(in srgb,var(--violet) 7%,var(--surface)))}
+.cc-teaser{display:flex;gap:10px;align-items:flex-start;margin:10px 0 12px;font-weight:700}
+.cc-teaser span{font-size:22px;line-height:1}
+.cc-link{display:inline-block;margin-top:4px;font-size:12.5px;font-weight:800;color:var(--violet)}
+.cc-langs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:14px}
+.cc-lang{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;border-radius:18px;background:var(--surface);border:2px solid var(--line);text-align:left;transition:transform .15s,border-color .2s}
+.cc-lang:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--violet) 45%,var(--line))}
+.cc-lang .flag{font-size:24px}
+.cc-lang .bar{width:100%}
+.cc-lang.full{border-color:color-mix(in srgb,var(--ok) 50%,var(--line))}
+
+/* ---------- v3: Brio desk pet ---------- */
+.pet{position:fixed;right:18px;bottom:18px;z-index:45;display:flex;flex-direction:column;align-items:flex-end;gap:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.pet[hidden]{display:none}
+@media (max-width:900px){.pet{bottom:92px;right:12px}}
+.pet-body{position:relative;width:84px;height:84px;padding:0;border:0;background:none;cursor:grab;filter:drop-shadow(0 10px 14px rgba(31,27,61,.25));animation:petIdle 6s ease-in-out infinite}
+.pet.dragging .pet-body{cursor:grabbing;animation:none;transform:scale(1.08) rotate(-4deg)}
+.pet-body .mascot{width:84px;height:84px;display:block}
+.pet-body:focus-visible{outline:3px solid var(--violet);outline-offset:4px;border-radius:24px}
+@keyframes petIdle{0%,100%{transform:translateY(0) rotate(0)}20%{transform:translateY(-4px) rotate(-3deg)}40%{transform:translateY(0) rotate(0)}60%{transform:translateY(-2px) rotate(3deg)}}
+.pet-dot{position:absolute;top:4px;right:2px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--accent);color:#fff;font:800 12px/22px inherit;font-style:normal;text-align:center;box-shadow:0 0 0 3px var(--bg);animation:spark 2.4s ease-in-out infinite}
+.pet-dot[hidden]{display:none}
+.pet-bub{position:relative;max-width:240px;background:var(--surface);border:1px solid var(--line);border-radius:20px;border-bottom-right-radius:6px;padding:11px 34px 11px 14px;font-size:14px;font-weight:700;box-shadow:var(--shadow-lg);animation:bubIn .4s cubic-bezier(.2,.9,.3,1.3)}
+.pet-bub[hidden],.pet-panel[hidden]{display:none}
+.pet-x{position:absolute;top:6px;right:8px;width:22px;height:22px;border:0;border-radius:50%;background:var(--soft);color:var(--muted);font-size:15px;line-height:1;cursor:pointer}
+.pet-panel{width:270px;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:var(--shadow-lg);display:flex;flex-direction:column;gap:10px;animation:cardIn .3s cubic-bezier(.2,.9,.3,1.2)}
+.pet-tasks{display:flex;flex-direction:column;gap:6px}
+.pet-task{display:flex;align-items:center;gap:10px;width:100%;padding:9px 10px;border-radius:14px;border:1px solid var(--line);background:var(--bg);text-align:left;font-size:13.5px;font-weight:700;color:var(--ink);cursor:pointer}
+.pet-task:hover{border-color:color-mix(in srgb,var(--violet) 45%,var(--line))}
+.pet-task .tick{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:12px;flex:none}
+.pet-task span:nth-child(2){flex:1}
+.pet-task .go{color:var(--muted);font-size:18px}
+.pet-task.done{color:var(--muted);text-decoration:line-through}
+.pet-task.done .tick{background:var(--ok);border-color:var(--ok);color:#fff}
+.pet.left-side{align-items:flex-start}
+.pet.left-side .pet-bub{border-bottom-right-radius:20px;border-bottom-left-radius:6px}
+.pet.top-side{flex-direction:column-reverse}
+.pet.top-side .pet-bub{border-bottom-right-radius:20px;border-top-right-radius:6px}
+.pet.top-side.left-side .pet-bub{border-top-right-radius:20px;border-top-left-radius:6px}
+@media (prefers-reduced-motion:reduce){.pet-body,.pet-dot{animation:none}}
+.cc-row{align-items:center;gap:14px}
+.cc-row .cc-link{margin-top:0}
+
 </style>
 </head>
 <body>
@@ -1755,6 +1807,130 @@ var NATIVE_NEEDED = 3;
 
 /* Demo friend for the shared bridge. */
 var DEMO_FRIEND = {id:"demo-mei", name:"Mei", native:"zh", learning:["fr","en"], planks:17, mastered:6, streak:5, updated:Date.now() - 86400000, demo:true, hue:8};
+
+/* ============================================================
+   SlangBridge v3 content: culture challenges tied to activities.
+   on: the role-play scenes (tea, flat, prof, night, party, banter, decline, faux)
+       and meetups (m1-m5) where the challenge shows up.
+   a: index of the right option in opts.
+   ============================================================ */
+var CCHAL = [
+  /* Chinese */
+  {id:"zh1", l:"zh", icon:"🧋", on:["tea","party","m1"], q:"A friend treats you to bubble tea. What is the most natural reaction?",
+   opts:["Pay them back the exact amount straight away", "Thank them and say 下次我请！ (next time it's on me)", "Say nothing: thanking close friends is rude"], a:1,
+   why:"Taking turns treating each other (请客) builds friendship. Paying back the exact amount at once can feel distant."},
+  {id:"zh2", l:"zh", icon:"🎓", on:["prof"], q:"You email your professor, Wang, in China. How do you open?",
+   opts:["嗨！", "王老师，您好！", "Hey Wang,"], a:1,
+   why:"Use the surname plus 老师 and the polite 您. First names and casual greetings feel too familiar with teachers."},
+  {id:"zh3", l:"zh", icon:"🥟", on:["m2","decline","faux"], q:"At dumpling night, the host keeps adding food to your bowl and you are full. What do you do?",
+   opts:["Keep eating everything so you don't offend", "Leave a little and say 我吃饱了，太好吃了！", "Push the bowl away firmly"], a:1,
+   why:"Leaving a little food shows you were well looked after. Praising the food keeps it warm."},
+  {id:"zh4", l:"zh", icon:"💬", on:["night","banter"], q:"In a WeChat group, someone replies 666 to your joke. What do they mean?",
+   opts:["They are upset with you", "Awesome, well played", "They want you to call them"], a:1,
+   why:"666 (liù liù liù) sounds like 溜, 'smooth'. It is praise, often used in games and group chats."},
+  {id:"zh5", l:"zh", icon:"🎁", on:["flat","faux"], q:"It's your flatmate's birthday. Which gift should you avoid?",
+   opts:["A clock", "A box of snacks", "A small plant"], a:0,
+   why:"送钟 (giving a clock) sounds like 送终 (seeing someone off at death). Most people will smile, but it's a classic faux pas."},
+
+  /* English */
+  {id:"en1", l:"en", icon:"🍽️", on:["decline","party","m1"], q:"A British friend says: 'You must come round for dinner sometime!' What do you do?",
+   opts:["Ask for a date and time right now", "Reply warmly and wait for a real invitation", "Decline: accepting would be rude"], a:1,
+   why:"It's often a friendly gesture, not yet a plan. A real invitation usually comes with a day."},
+  {id:"en2", l:"en", icon:"🎓", on:["prof"], q:"Your American professor says: 'Please, call me Sarah.'",
+   opts:["Keep saying 'Professor Smith' to be safe", "Call her Sarah: it's an invitation, not a test", "Call her 'Ms Sarah'"], a:1,
+   why:"In the US, a professor who offers a first name means it. Refusing can feel more distant than polite."},
+  {id:"en3", l:"en", icon:"🔥", on:["banter","night","m3"], q:"Your British friend calls a disastrous exam 'not ideal'. What do they mean?",
+   opts:["It was slightly disappointing", "It probably went very badly", "They are actually happy with it"], a:1,
+   why:"British understatement: 'not ideal', 'a bit annoying' or 'not bad' can mean much stronger feelings."},
+  {id:"en4", l:"en", icon:"🎬", on:["party","m4","tea"], q:"At a party in the US, someone says 'Hey, how are you?' as they walk past.",
+   opts:["Tell them in detail about your week", "Say 'Good, you?' and smile", "Ignore it: they don't expect an answer"], a:1,
+   why:"It's a greeting more than a question. A short, friendly reply is perfect."},
+  {id:"en5", l:"en", icon:"💵", on:["night","m5"], q:"The bill arrives at a restaurant in the US. What about the tip?",
+   opts:["Tipping is rare and optional", "About 15 to 20% is expected", "Only tip if the food was perfect"], a:1,
+   why:"In the US, servers depend on tips. 15 to 20% is the normal range, unless service was really poor."},
+
+  /* French */
+  {id:"fr1", l:"fr", icon:"☕", on:["tea","m1"], q:"You walk into a café in Paris to order. What do you say first?",
+   opts:["« Un café. »", "« Bonjour ! Un café, s'il vous plaît. »", "« Excusez-moi, je veux un café. »"], a:1,
+   why:"Always start with « Bonjour ». Skipping it can make you seem rude, even if the rest is perfect."},
+  {id:"fr2", l:"fr", icon:"🎓", on:["prof"], q:"You write to your French professor. Which opening fits?",
+   opts:["« Salut prof ! »", "« Bonjour Madame, » and then vous", "« Coucou ! »"], a:1,
+   why:"Use « Madame » or « Monsieur » and vous with professors, unless they suggest tu."},
+  {id:"fr3", l:"fr", icon:"😘", on:["party","flat","m3"], q:"At a party, a French friend introduces you to their friends. They lean towards you.",
+   opts:["Offer a firm handshake", "La bise: cheek kisses, usually two in Paris", "Give everyone a big hug"], a:1,
+   why:"Friends greet with la bise. The number of kisses changes by region: two in Paris, up to four in some places."},
+  {id:"fr4", l:"fr", icon:"🚇", on:["banter","night","m3"], q:"Your French friend has complained (râlé) about the metro for ten minutes.",
+   opts:["Tell them to be more positive", "Join in a little: complaining together is bonding", "Change the subject to something serious"], a:1,
+   why:"Râler is almost a national sport. Sharing a moan is a way to connect, not a sign of real anger."},
+  {id:"fr5", l:"fr", icon:"🍷", on:["decline","faux"], q:"At a French family dinner, when do you start eating?",
+   opts:["As soon as your plate arrives", "When everyone is served and someone says « Bon appétit »", "Only after the host has finished"], a:1,
+   why:"Wait until everyone has food. Starting alone can look impatient."},
+
+  /* Spanish */
+  {id:"es1", l:"es", icon:"🌙", on:["night","m5"], q:"Friends in Spain suggest dinner tonight. What time is normal?",
+   opts:["6 pm", "Around 9 to 10 pm", "Noon"], a:1,
+   why:"Dinner in Spain is late, often after 9 pm. Lunch is usually around 2 pm."},
+  {id:"es2", l:"es", icon:"⏳", on:["decline","banter"], q:"A Mexican friend texts: « Ahorita voy ». When will they arrive?",
+   opts:["This very second", "Maybe soon… or much later", "Never: it means no"], a:1,
+   why:"Ahorita is famously flexible in Mexico. It can mean now, in a while, or later."},
+  {id:"es3", l:"es", icon:"🎉", on:["party","m1"], q:"In Spain, you meet a friend of a friend at a party.",
+   opts:["A handshake only", "Dos besos: one kiss on each cheek", "A small bow"], a:1,
+   why:"Dos besos is the usual greeting between friends and new acquaintances in Spain, especially with women."},
+  {id:"es4", l:"es", icon:"👋", on:["flat","tea"], q:"You call your Mexican flatmate and they answer « ¿Mande? ». What does it mean?",
+   opts:["They are giving you an order", "A polite 'Yes?' or 'Pardon?'", "They are annoyed"], a:1,
+   why:"¿Mande? is a polite way to answer when someone calls you or to ask them to repeat, very common in Mexico."},
+  {id:"es5", l:"es", icon:"🍽️", on:["decline","faux"], q:"Lunch in Spain is over, but everyone stays at the table chatting for an hour.",
+   opts:["Leave: they are waiting for you to go", "Stay and chat: that's la sobremesa", "Ask for the bill straight away"], a:1,
+   why:"La sobremesa, the long chat after a meal, is a valued part of eating together."},
+
+  /* Italian */
+  {id:"it1", l:"it", icon:"☕", on:["tea","m4"], q:"It's 4 pm in Italy and you order a cappuccino. How will it look?",
+   opts:["Completely normal", "A bit unusual: locals mostly drink it in the morning", "It's not allowed"], a:1,
+   why:"Many Italians see cappuccino as a breakfast drink. In the afternoon, an espresso (un caffè) is more common."},
+  {id:"it2", l:"it", icon:"🍹", on:["night","party","m4"], q:"Italian friends invite you to an aperitivo at 7 pm. What is it?",
+   opts:["A full dinner", "A drink with snacks before dinner", "A late breakfast"], a:1,
+   why:"Aperitivo is a social drink with nibbles before dinner, a key moment for meeting friends."},
+  {id:"it3", l:"it", icon:"🧀", on:["decline","faux"], q:"At dinner, you ask for parmesan on your seafood pasta.",
+   opts:["Totally fine", "Many Italians would be surprised: cheese on seafood is a no-go", "It's required"], a:1,
+   why:"Cheese on seafood pasta is a classic foreigner move in Italy. Most locals never do it."},
+  {id:"it4", l:"it", icon:"🎓", on:["prof"], q:"You meet your professor in Italy. How do you greet her?",
+   opts:["« Ciao! »", "« Buongiorno, professoressa » and use Lei", "« Ehi! »"], a:1,
+   why:"Use the title and the formal Lei with professors. Ciao is for friends."},
+
+  /* German */
+  {id:"de1", l:"de", icon:"🎓", on:["prof"], q:"You email Professor Anna Müller in Germany. How do you start?",
+   opts:["« Hallo Müller, »", "« Sehr geehrte Frau Professorin Müller, »", "« Hi Anna! »"], a:1,
+   why:"German academic emails are formal: full title, surname and Sie until you are invited to use du."},
+  {id:"de2", l:"de", icon:"⏰", on:["night","m5"], q:"Your German friend says: meet at 10:00 at the north gate.",
+   opts:["10:15 is fine", "Be on time: punctuality matters", "Around 10:30"], a:1,
+   why:"Being on time is a sign of respect in Germany. If you'll be late, send a message before."},
+  {id:"de3", l:"de", icon:"♻️", on:["flat"], q:"In a German flat share (WG), how are the bins handled?",
+   opts:["Everything goes in one bin", "Sort carefully: paper, plastic, glass, organic", "The landlord does it"], a:1,
+   why:"Waste sorting (Mülltrennung) is taken seriously, and flatmates notice."},
+  {id:"de4", l:"de", icon:"🍺", on:["party","banter"], q:"Germans raise their glasses: « Prost! ». What matters most?",
+   opts:["Look at your glass", "Look each person in the eye as you clink", "Don't clink at all"], a:1,
+   why:"Eye contact while toasting is expected. Looking away is considered rude, and a joke says it brings bad luck."},
+
+  /* Japanese */
+  {id:"ja1", l:"ja", icon:"🍱", on:["tea","party","m4"], q:"You're about to eat with Japanese friends. What do you say?",
+   opts:["Nothing", "いただきます", "ごちそうさま"], a:1,
+   why:"いただきます is said before eating. ごちそうさま(でした) is for after the meal."},
+  {id:"ja2", l:"ja", icon:"👟", on:["flat","faux"], q:"You visit a Japanese friend's home. What happens at the entrance?",
+   opts:["Keep your shoes on", "Take your shoes off at the genkan", "Take them off only in the living room"], a:1,
+   why:"Shoes come off at the genkan, the entrance. Slippers are often offered."},
+  {id:"ja3", l:"ja", icon:"🙅", on:["decline","night"], q:"You invite a Japanese friend out and they reply: « ちょっと… »",
+   opts:["They need a moment to think", "It's a soft no", "They'll come a bit late"], a:1,
+   why:"ちょっと… with a pause is a gentle way to refuse. Don't push: suggest another day instead."},
+  {id:"ja4", l:"ja", icon:"🚃", on:["m4","banter"], q:"You're on the train to movie night and your phone rings.",
+   opts:["Answer normally", "Stay quiet: text back or call later", "Put it on speaker"], a:1,
+   why:"Phone calls on trains are avoided in Japan. Phones go on silent mode (マナーモード)."},
+  {id:"ja5", l:"ja", icon:"🎓", on:["prof"], q:"You email your Japanese professor, Tanaka. How do you open?",
+   opts:["« やあ！ »", "« 田中先生、お世話になっております。 »", "« Hi Tanaka-san »"], a:1,
+   why:"Use 先生 for teachers and the standard polite opening お世話になっております."}
+];
+
+/* Activities a challenge can be attached to, for labels. */
+var CC_MEETUPS = ["m1","m2","m3","m4","m5"];
 
 /* Interface text. English is the reference; other languages fall back to it key by key. */
 var I18N = {};
@@ -2947,6 +3123,106 @@ Object.assign(I18N.id, {
   encourageMsg:"Hai {name}! Semangat di SlangBridge, jembatan kita hampir jadi 💪🌉", encourageCopied:"Pesan tersalin. Tempel di obrolan kalian!",
   bridgeJoined:"Sekarang kamu membangun jembatan bersama {name}!", bridgeUpdated:"Kemajuan {name} sudah diperbarui.", badLink:"Tautan undangan ini tidak berfungsi.", ownLink:"Itu tautan undanganmu sendiri. Kirim ke teman!",
   b_placed:"Terukur", bd_placed:"Ikuti tes penempatan", b_roleplay:"Aktor", bd_roleplay:"Selesaikan satu role-play", b_teacher:"Guru", bd_teacher:"Ajarkan satu ungkapan", b_duo:"Duo", bd_duo:"Bangun jembatan bersama", b_levelup:"Naik level", bd_levelup:"Lulus tantangan naik level"
+});
+
+/* v3 interface text: culture challenges and Brio the desk pet. */
+Object.assign(I18N.en, {
+  ccH:"Culture challenge", ccFor:"For: {act}", ccRight:"Spot on! +10 XP", ccRightAgain:"Spot on!", ccWrong:"Not quite. Here's what a local would do:",
+  ccNext:"Another challenge", ccDailyH:"Today's culture challenge", ccDoneToday:"Done today", ccAgain:"Try it again", ccPlay:"Take the challenge",
+  ccListH:"Culture challenges", ccListSub:"Real situations from daily life: what would a local do?", ccSolvedN:"{n} of {m} solved",
+  ccBonus:"Bonus: culture challenge", ccBonusTxt:"One quick question about the culture behind this scene.", ccPrep:"Culture prep",
+  ccTest:"Test yourself", ccTestTxt:"Try a culture challenge set in {place}.", b_cchal:"Culture champion", bd_cchal:"Solve 5 culture challenges",
+  petGoal:"{n} XP left for today's goal", petGoalDone:"Daily goal reached", petReviewDone:"No cards to review", petCulture:"Today's culture challenge",
+  petSayCulture:"Today's culture challenge is waiting 🎎", petPractice:"One role-play", petSayPractice:"How about a quick role-play? 🎭",
+  petAllDone:"All done for today! See you tomorrow 🎉", petLate:"The day is almost over!", petTodayH:"Today with Brio",
+  petPop:"Put Brio on my desktop", petPopTip:"Brio floats above your other windows and keeps reminding you. Works in Chrome and Edge on a computer.",
+  petNoPip:"This browser can't pop Brio out. Try Chrome or Edge on a computer.", petHideToday:"Quiet for today", petHidden:"Brio will be back tomorrow. You can change this in Settings.",
+  petSetting:"Brio desk pet", petSettingSub:"Brio sits in a corner of the screen and reminds you what's left today. Drag him anywhere.",
+  petOpenApp:"Open SlangBridge", petAria:"Brio, your SlangBridge buddy: what's left today"
+});
+Object.assign(I18N.zh, {
+  ccH:"文化挑战", ccFor:"对应：{act}", ccRight:"完全正确！+10 XP", ccRightAgain:"完全正确！", ccWrong:"不太对。本地人会这样做：",
+  ccNext:"再来一个", ccDailyH:"今日文化挑战", ccDoneToday:"今天已完成", ccAgain:"再试一次", ccPlay:"接受挑战",
+  ccListH:"文化挑战", ccListSub:"来自日常生活的真实情境：本地人会怎么做？", ccSolvedN:"已完成 {n} / {m}",
+  ccBonus:"附加题：文化挑战", ccBonusTxt:"关于这个场景背后文化的一个小问题。", ccPrep:"文化准备",
+  ccTest:"测一测自己", ccTestTxt:"试试一个发生在{place}的文化挑战。", b_cchal:"文化达人", bd_cchal:"完成 5 个文化挑战",
+  petGoal:"离今天的目标还差 {n} XP", petGoalDone:"今日目标已完成", petReviewDone:"没有要复习的卡片", petCulture:"今日文化挑战",
+  petSayCulture:"今天的文化挑战在等你 🎎", petPractice:"一次角色扮演", petSayPractice:"来一次快速角色扮演吧？🎭",
+  petAllDone:"今天全部完成！明天见 🎉", petLate:"今天快结束啦！", petTodayH:"Brio 的今日清单",
+  petPop:"把 Brio 放到桌面上", petPopTip:"Brio 会浮在其他窗口上方，随时提醒你。适用于电脑上的 Chrome 和 Edge。",
+  petNoPip:"这个浏览器无法把 Brio 弹出。请在电脑上使用 Chrome 或 Edge。", petHideToday:"今天先安静", petHidden:"Brio 明天会回来。你可以在设置里更改。",
+  petSetting:"桌面宠物 Brio", petSettingSub:"Brio 待在屏幕一角，提醒你今天还剩什么。可以把它拖到任何地方。",
+  petOpenApp:"打开 SlangBridge", petAria:"Brio，你的 SlangBridge 小伙伴：今天还剩什么"
+});
+Object.assign(I18N.fr, {
+  ccH:"Défi culturel", ccFor:"Pour : {act}", ccRight:"Exactement ! +10 XP", ccRightAgain:"Exactement !", ccWrong:"Pas tout à fait. Voici ce que ferait quelqu'un du coin :",
+  ccNext:"Un autre défi", ccDailyH:"Défi culturel du jour", ccDoneToday:"Fait aujourd'hui", ccAgain:"Réessayer", ccPlay:"Relever le défi",
+  ccListH:"Défis culturels", ccListSub:"Des situations réelles du quotidien : que ferait quelqu'un du coin ?", ccSolvedN:"{n} sur {m} réussis",
+  ccBonus:"Bonus : défi culturel", ccBonusTxt:"Une petite question sur la culture derrière cette scène.", ccPrep:"Préparation culturelle",
+  ccTest:"Teste-toi", ccTestTxt:"Essaie un défi culturel qui se passe en {place}.", b_cchal:"Champion de culture", bd_cchal:"Réussir 5 défis culturels",
+  petGoal:"Encore {n} XP pour l'objectif du jour", petGoalDone:"Objectif du jour atteint", petReviewDone:"Aucune carte à réviser", petCulture:"Défi culturel du jour",
+  petSayCulture:"Le défi culturel du jour t'attend 🎎", petPractice:"Un jeu de rôle", petSayPractice:"Et si on faisait un petit jeu de rôle ? 🎭",
+  petAllDone:"Tout est fait pour aujourd'hui ! À demain 🎉", petLate:"La journée est presque finie !", petTodayH:"Aujourd'hui avec Brio",
+  petPop:"Mettre Brio sur mon bureau", petPopTip:"Brio flotte au-dessus de tes autres fenêtres et continue de te le rappeler. Fonctionne avec Chrome et Edge sur ordinateur.",
+  petNoPip:"Ce navigateur ne peut pas faire sortir Brio. Essaie Chrome ou Edge sur ordinateur.", petHideToday:"Calme pour aujourd'hui", petHidden:"Brio reviendra demain. Tu peux changer ça dans les réglages.",
+  petSetting:"Brio, compagnon de bureau", petSettingSub:"Brio reste dans un coin de l'écran et te rappelle ce qu'il reste à faire aujourd'hui. Fais-le glisser où tu veux.",
+  petOpenApp:"Ouvrir SlangBridge", petAria:"Brio, ton compagnon SlangBridge : ce qu'il reste aujourd'hui"
+});
+Object.assign(I18N.it, {
+  ccH:"Sfida culturale", ccFor:"Per: {act}", ccRight:"Esatto! +10 XP", ccRightAgain:"Esatto!", ccWrong:"Non proprio. Ecco cosa farebbe una persona del posto:",
+  ccNext:"Un'altra sfida", ccDailyH:"Sfida culturale di oggi", ccDoneToday:"Fatta oggi", ccAgain:"Riprova", ccPlay:"Accetta la sfida",
+  ccListH:"Sfide culturali", ccListSub:"Situazioni vere della vita di tutti i giorni: cosa farebbe una persona del posto?", ccSolvedN:"{n} su {m} risolte",
+  ccBonus:"Bonus: sfida culturale", ccBonusTxt:"Una domanda veloce sulla cultura dietro questa scena.", ccPrep:"Preparazione culturale",
+  ccTest:"Mettiti alla prova", ccTestTxt:"Prova una sfida culturale ambientata in {place}.", b_cchal:"Campione di cultura", bd_cchal:"Risolvi 5 sfide culturali",
+  petGoal:"Mancano {n} XP all'obiettivo di oggi", petGoalDone:"Obiettivo di oggi raggiunto", petReviewDone:"Nessuna carta da ripassare", petCulture:"Sfida culturale di oggi",
+  petSayCulture:"La sfida culturale di oggi ti aspetta 🎎", petPractice:"Un gioco di ruolo", petSayPractice:"Che ne dici di un gioco di ruolo veloce? 🎭",
+  petAllDone:"Tutto fatto per oggi! A domani 🎉", petLate:"La giornata sta per finire!", petTodayH:"Oggi con Brio",
+  petPop:"Metti Brio sul desktop", petPopTip:"Brio resta sopra le altre finestre e continua a ricordartelo. Funziona con Chrome ed Edge sul computer.",
+  petNoPip:"Questo browser non può far uscire Brio. Prova Chrome o Edge sul computer.", petHideToday:"Silenzio per oggi", petHidden:"Brio tornerà domani. Puoi cambiarlo nelle impostazioni.",
+  petSetting:"Brio, l'amico da scrivania", petSettingSub:"Brio sta in un angolo dello schermo e ti ricorda cosa resta da fare oggi. Trascinalo dove vuoi.",
+  petOpenApp:"Apri SlangBridge", petAria:"Brio, il tuo amico SlangBridge: cosa resta da fare oggi"
+});
+Object.assign(I18N.es, {
+  ccH:"Reto cultural", ccFor:"Para: {act}", ccRight:"¡Exacto! +10 XP", ccRightAgain:"¡Exacto!", ccWrong:"No del todo. Esto es lo que haría alguien de allí:",
+  ccNext:"Otro reto", ccDailyH:"Reto cultural de hoy", ccDoneToday:"Hecho hoy", ccAgain:"Intentarlo de nuevo", ccPlay:"Aceptar el reto",
+  ccListH:"Retos culturales", ccListSub:"Situaciones reales del día a día: ¿qué haría alguien de allí?", ccSolvedN:"{n} de {m} resueltos",
+  ccBonus:"Extra: reto cultural", ccBonusTxt:"Una pregunta rápida sobre la cultura detrás de esta escena.", ccPrep:"Preparación cultural",
+  ccTest:"Ponte a prueba", ccTestTxt:"Prueba un reto cultural ambientado en {place}.", b_cchal:"Campeón cultural", bd_cchal:"Resuelve 5 retos culturales",
+  petGoal:"Te faltan {n} XP para la meta de hoy", petGoalDone:"Meta de hoy cumplida", petReviewDone:"No hay tarjetas que repasar", petCulture:"Reto cultural de hoy",
+  petSayCulture:"El reto cultural de hoy te espera 🎎", petPractice:"Un juego de rol", petSayPractice:"¿Qué tal un juego de rol rápido? 🎭",
+  petAllDone:"¡Todo listo por hoy! Hasta mañana 🎉", petLate:"¡El día casi se acaba!", petTodayH:"Hoy con Brio",
+  petPop:"Poner a Brio en mi escritorio", petPopTip:"Brio flota sobre tus otras ventanas y te lo sigue recordando. Funciona en Chrome y Edge en el ordenador.",
+  petNoPip:"Este navegador no puede sacar a Brio. Prueba Chrome o Edge en el ordenador.", petHideToday:"Silencio por hoy", petHidden:"Brio volverá mañana. Puedes cambiarlo en Ajustes.",
+  petSetting:"Brio, mascota de escritorio", petSettingSub:"Brio se queda en una esquina de la pantalla y te recuerda lo que te queda hoy. Arrástralo adonde quieras.",
+  petOpenApp:"Abrir SlangBridge", petAria:"Brio, tu compañero de SlangBridge: lo que te queda hoy"
+});
+Object.assign(I18N.ja, {
+  ccH:"カルチャーチャレンジ", ccFor:"対象：{act}", ccRight:"正解！+10 XP", ccRightAgain:"正解！", ccWrong:"惜しい！現地の人ならこうします：",
+  ccNext:"次のチャレンジ", ccDailyH:"今日のカルチャーチャレンジ", ccDoneToday:"今日はクリア済み", ccAgain:"もう一度", ccPlay:"チャレンジする",
+  ccListH:"カルチャーチャレンジ", ccListSub:"日常のリアルな場面：現地の人ならどうする？", ccSolvedN:"{m}問中{n}問クリア",
+  ccBonus:"ボーナス：カルチャーチャレンジ", ccBonusTxt:"この場面の文化についての短い質問です。", ccPrep:"文化の予習",
+  ccTest:"腕試し", ccTestTxt:"{place}が舞台のカルチャーチャレンジに挑戦しよう。", b_cchal:"カルチャーチャンピオン", bd_cchal:"カルチャーチャレンジを5問クリア",
+  petGoal:"今日の目標まであと {n} XP", petGoalDone:"今日の目標達成", petReviewDone:"復習するカードはありません", petCulture:"今日のカルチャーチャレンジ",
+  petSayCulture:"今日のカルチャーチャレンジが待ってるよ 🎎", petPractice:"ロールプレイを1回", petSayPractice:"ちょっとロールプレイしない？🎭",
+  petAllDone:"今日は全部できたね！また明日 🎉", petLate:"もうすぐ一日が終わるよ！", petTodayH:"Brio と今日のやること",
+  petPop:"Brio をデスクトップに出す", petPopTip:"Brio が他のウィンドウの上に浮かんで、リマインドし続けます。パソコンの Chrome と Edge で使えます。",
+  petNoPip:"このブラウザでは Brio を外に出せません。パソコンの Chrome か Edge を使ってください。", petHideToday:"今日は静かにして", petHidden:"Brio は明日戻ってきます。設定で変更できます。",
+  petSetting:"デスクトップペット Brio", petSettingSub:"Brio が画面の隅にいて、今日やり残したことを教えてくれます。好きな場所にドラッグできます。",
+  petOpenApp:"SlangBridge を開く", petAria:"SlangBridge の相棒 Brio：今日やり残したこと"
+});
+Object.assign(I18N.id, {
+  ccH:"Tantangan budaya", ccFor:"Untuk: {act}", ccRight:"Tepat! +10 XP", ccRightAgain:"Tepat!", ccWrong:"Belum tepat. Ini yang akan dilakukan orang lokal:",
+  ccNext:"Tantangan lain", ccDailyH:"Tantangan budaya hari ini", ccDoneToday:"Selesai hari ini", ccAgain:"Coba lagi", ccPlay:"Ambil tantangan",
+  ccListH:"Tantangan budaya", ccListSub:"Situasi nyata sehari-hari: apa yang akan dilakukan orang lokal?", ccSolvedN:"{n} dari {m} terjawab",
+  ccBonus:"Bonus: tantangan budaya", ccBonusTxt:"Satu pertanyaan singkat tentang budaya di balik adegan ini.", ccPrep:"Persiapan budaya",
+  ccTest:"Uji dirimu", ccTestTxt:"Coba tantangan budaya yang berlatar di {place}.", b_cchal:"Juara budaya", bd_cchal:"Selesaikan 5 tantangan budaya",
+  petGoal:"Kurang {n} XP lagi untuk target hari ini", petGoalDone:"Target hari ini tercapai", petReviewDone:"Tidak ada kartu untuk diulas", petCulture:"Tantangan budaya hari ini",
+  petSayCulture:"Tantangan budaya hari ini menunggumu 🎎", petPractice:"Satu permainan peran", petSayPractice:"Bagaimana kalau main peran sebentar? 🎭",
+  petAllDone:"Semua beres hari ini! Sampai besok 🎉", petLate:"Hari hampir berakhir!", petTodayH:"Hari ini bersama Brio",
+  petPop:"Taruh Brio di desktop", petPopTip:"Brio melayang di atas jendela lain dan terus mengingatkanmu. Bisa di Chrome dan Edge di komputer.",
+  petNoPip:"Browser ini tidak bisa mengeluarkan Brio. Coba Chrome atau Edge di komputer.", petHideToday:"Diam dulu hari ini", petHidden:"Brio akan kembali besok. Kamu bisa mengubahnya di Pengaturan.",
+  petSetting:"Brio, hewan peliharaan desktop", petSettingSub:"Brio duduk di pojok layar dan mengingatkan apa yang tersisa hari ini. Seret ke mana saja.",
+  petOpenApp:"Buka SlangBridge", petAria:"Brio, teman SlangBridge-mu: yang tersisa hari ini"
 });
 
 /* ============================================================
@@ -5715,7 +5991,342 @@ document.addEventListener("keydown", function(e){
   if(PT && PT.done && e.key === "Enter"){ e.preventDefault(); acceptPlacement(); }
 });
 
+/* ============================================================
+   SlangBridge v3: culture challenges on activities, Brio desk pet.
+   ============================================================ */
+
+/* ---------- Culture challenges ---------- */
+var cc = Object.assign({done:{}, days:{}, daily:null}, store.get("cchal", {}));
+function saveCC(){ store.set("cchal", cc); }
+function ccById(id){ return CCHAL.filter(function(c){ return c.id === id; })[0]; }
+function ccSolved(){ return Object.keys(cc.done).filter(function(k){ return cc.done[k] === 1; }).length; }
+function ccLangs(){
+  var ls = profile ? profile.learning.filter(function(l){ return CCHAL.some(function(c){ return c.l === l; }); }) : [];
+  return ls.length ? ls : ["en"];
+}
+/* Pick a challenge for an activity (o.on), a language (o.l) or a list of languages (o.langs). Unsolved ones first. */
+function ccPick(o){
+  o = o || {};
+  var langs = o.l ? [o.l] : (o.langs && o.langs.length ? o.langs : ccLangs());
+  var pool = CCHAL.filter(function(c){ return langs.indexOf(c.l) >= 0; });
+  if(o.on){ var m = pool.filter(function(c){ return c.on.indexOf(o.on) >= 0; }); if(m.length) pool = m; }
+  if(!pool.length) pool = CCHAL.filter(function(c){ return ccLangs().indexOf(c.l) >= 0; });
+  if(!pool.length) pool = CCHAL.slice();
+  var fresh = pool.filter(function(c){ return cc.done[c.id] !== 1; });
+  if(fresh.length) pool = fresh;
+  if(o.not && pool.length > 1) pool = pool.filter(function(c){ return c.id !== o.not; });
+  return o.daily ? pool[hashStr(dayKey() + "cc") % pool.length] : pool[Math.floor(Math.random() * pool.length)];
+}
+function ccDaily(){
+  if(!cc.daily || cc.daily.day !== dayKey() || !ccById(cc.daily.id)){
+    cc.daily = {day:dayKey(), id:ccPick({daily:true}).id, ok:false};
+    saveCC();
+  }
+  return ccById(cc.daily.id);
+}
+function ccDailyDone(){ ccDaily(); return !!cc.daily.ok; }
+function activityLabel(on){
+  var sc = scenarioById(on); if(sc) return sc.icon + " " + t("rp_" + sc.id);
+  var m = MEETUPS.filter(function(x){ return x.id === on; })[0]; if(m) return m.icon + " " + t("mt_" + m.id);
+  return "";
+}
+function meetupLangs(id){
+  var m = MEETUPS.filter(function(x){ return x.id === id; })[0]; if(!m) return [];
+  var mine = m.langs.filter(function(l){ return profile && profile.learning.indexOf(l) >= 0; });
+  return mine.length ? mine : m.langs;
+}
+
+var CC = null;
+function openCC(c, on){
+  if(!c) return;
+  CC = {c:c, on:on || "", order:shuffle([0, 1, 2]), pick:null};
+  drawCC();
+}
+function drawCC(){
+  var c = CC.c, done = CC.pick != null, ok = done && CC.pick === c.a, act = CC.on ? activityLabel(CC.on) : "";
+  var h = '<div class="cc"><div class="row cc-head"><span class="cc-ic">' + c.icon + '</span><div style="flex:1;min-width:0"><p class="kicker">🎎 ' + esc(t("ccH")) + " · " + LANG_FLAG[c.l] + " " + esc(langName(c.l)) + "</p>" +
+    (act ? '<p class="small muted">' + esc(t("ccFor",{act:act})) + "</p>" : "") + "</div></div>" +
+    '<h2 class="cc-q">' + esc(c.q) + '</h2><div class="opts">' + CC.order.map(function(i, k){
+      var cls = !done ? "" : i === c.a ? " right" : i === CC.pick ? " nope" : "";
+      return '<button class="opt' + cls + '" data-act="ccPick" data-i="' + i + '"' + (done ? " disabled" : "") + '><span class="key">' + "ABC".charAt(k) + "</span><span>" + esc(c.opts[i]) + "</span></button>";
+    }).join("") + "</div>";
+  if(done){
+    h += '<div class="cc-why ' + (ok ? "ok" : "bad") + '"><b>' + esc(ok ? (CC.xp ? t("ccRight") : t("ccRightAgain")) : t("ccWrong")) + '</b><p class="small">' + esc(c.why) + "</p></div>" +
+      '<div class="row"><button class="btn ghost block" data-act="closeSheet">' + esc(t("close")) + '</button><button class="btn block" data-act="ccNext">🎎 ' + esc(t("ccNext")) + "</button></div>";
+  }
+  openSheet(h + "</div>");
+}
+function answerCC(i, el){
+  if(!CC || CC.pick != null) return;
+  var c = CC.c, ok = i === c.a, first = cc.done[c.id] !== 1;
+  CC.pick = i; CC.xp = ok && first;
+  if(ok){ cc.done[c.id] = 1; cc.days[dayKey()] = (cc.days[dayKey()] || 0) + 1; }
+  else if(cc.done[c.id] == null) cc.done[c.id] = 0;
+  if(cc.daily && cc.daily.day === dayKey() && cc.daily.id === c.id && ok) cc.daily.ok = true;
+  saveCC();
+  addXP(ok ? (first ? 10 : 2) : 2, el, c.l);
+  sound(ok ? "done" : "bad");
+  drawCC();
+  if(ok && first) confetti();
+  if(route && route.page === "home") renderHome(); else if(route && route.page === "culture") renderCulture();
+  petTick(true);
+}
+
+/* Home: today's culture challenge */
+var renderHomeV3 = renderHome;
+renderHome = function(){
+  renderHomeV3();
+  var col = $("#page-home .grid-main > .stack:last-child"); if(!col) return;
+  var c = ccDaily(), done = ccDailyDone(), card = document.createElement("div");
+  card.className = "panel cc-card";
+  card.innerHTML = '<div class="row"><h2>🎎 ' + esc(t("ccDailyH")) + '</h2><span class="spacer"></span><span class="badge ' + (done ? "t" : "a") + '">' + esc(done ? "✓ " + t("ccDoneToday") : "+10 XP") + "</span></div>" +
+    '<p class="cc-teaser"><span>' + c.icon + "</span>" + esc(c.q) + "</p>" +
+    '<div class="row wrap"><button class="btn sm" data-act="ccOpen" data-id="' + c.id + '">' + esc(done ? t("ccAgain") : t("ccPlay")) + '</button><a class="link small" href="#/culture">' + esc(t("ccListH")) + " →</a></div>";
+  col.insertBefore(card, col.children[1] || null);
+};
+
+/* Practice: a culture challenge on every scene, and a bonus on the report card */
+var renderPracticeV3 = renderPractice;
+renderPractice = function(){
+  renderPracticeV3();
+  if(route.sub === "session" && PS) return;
+  if(route.sub === "report" && PR){
+    var col = $("#page-practice .grid-main > .stack:last-child"); if(!col) return;
+    var p = document.createElement("div"); p.className = "panel cc-card";
+    p.innerHTML = '<p class="kicker">🎎 ' + esc(t("ccBonus")) + '</p><p class="small" style="margin:6px 0 12px">' + esc(t("ccBonusTxt")) + '</p><button class="btn sm" data-act="ccOn" data-on="' + PR.sc + '" data-l="' + PR.l + '">' + esc(t("ccPlay")) + "</button>";
+    col.insertBefore(p, col.lastElementChild);
+    return;
+  }
+  $$("#page-practice .scen").forEach(function(card){
+    var b = $('[data-act="prStart"]', card); if(!b) return;
+    var row = document.createElement("div"); row.className = "row wrap cc-row";
+    b.parentNode.insertBefore(row, b); row.appendChild(b);
+    row.insertAdjacentHTML("beforeend", '<button class="link cc-link" data-act="ccOn" data-on="' + b.getAttribute("data-id") + '" data-l="' + practiceUI.l + '">🎎 ' + esc(t("ccPrep")) + "</button>");
+  });
+};
+
+/* Meetups: a culture challenge to prepare for each event */
+var eventRowV1 = eventRow;
+eventRow = function(m){
+  return eventRowV1(m).replace('</p></div><button class="btn sm', '</p><button class="link cc-link" data-act="ccOn" data-on="' + m.id + '">🎎 ' + esc(t("ccPrep")) + '</button></div><button class="btn sm');
+};
+
+/* Culture: challenge list on the guides page, and "test yourself" in each guide */
+var renderCultureV1 = renderCulture;
+renderCulture = function(){
+  renderCultureV1();
+  var g = CULTURE.filter(function(x){ return x.id === route.sub; })[0], pg = $("#page-culture");
+  if(g){
+    if(!CCHAL.some(function(c){ return c.l === g.l; })) return;
+    var col = $(".grid-main > .stack:last-child", pg); if(!col) return;
+    var p = document.createElement("div"); p.className = "panel cc-card";
+    p.innerHTML = "<h3>🎎 " + esc(t("ccTest")) + '</h3><p class="small muted" style="margin:4px 0 12px">' + esc(t("ccTestTxt",{place:g.name})) + '</p><button class="btn sm" data-act="ccOn" data-l="' + g.l + '">' + esc(t("ccPlay")) + "</button>";
+    col.insertBefore(p, col.firstChild);
+    return;
+  }
+  var langs = LEARN.filter(function(l){ return CCHAL.some(function(c){ return c.l === l; }); });
+  langs.sort(function(a, b){ return (profile.learning.indexOf(a) < 0) - (profile.learning.indexOf(b) < 0); });
+  var sec = document.createElement("div"); sec.className = "panel cc-list"; sec.style.marginTop = "18px";
+  sec.innerHTML = '<div class="row wrap"><div style="flex:1;min-width:220px"><h2>🎎 ' + esc(t("ccListH")) + '</h2><p class="small muted" style="margin-top:4px">' + esc(t("ccListSub")) + '</p></div><span class="badge t">' + esc(t("ccSolvedN",{n:ccSolved(), m:CCHAL.length})) + "</span></div>" +
+    '<div class="cc-langs">' + langs.map(function(l){
+      var all = CCHAL.filter(function(c){ return c.l === l; }), ok = all.filter(function(c){ return cc.done[c.id] === 1; }).length;
+      return '<button class="cc-lang' + (ok === all.length ? " full" : "") + '" data-act="ccOn" data-l="' + l + '"><span class="flag">' + LANG_FLAG[l] + "</span><b>" + esc(langName(l)) + '</b><span class="bar"><i style="width:' + Math.round(100 * ok / all.length) + '%"></i></span><span class="tiny muted">' + ok + " / " + all.length + "</span></button>";
+    }).join("") + "</div>";
+  pg.appendChild(sec);
+};
+
+/* A badge for it */
+BADGES.push({id:"cchal", icon:"🎎", need:function(s){ return s.cchal >= 5; }});
+var progressStatsV1 = progressStats;
+progressStats = function(){ var s = progressStatsV1(); s.cchal = ccSolved(); return s; };
+
+ACT2.ccOpen = function(a){ openCC(ccById(a.getAttribute("data-id"))); };
+ACT2.ccOn = function(a){
+  var on = a.getAttribute("data-on") || "", l = a.getAttribute("data-l") || "";
+  openCC(ccPick({on:on, l:l || null, langs:on && !l ? meetupLangs(on) : null}), on);
+};
+ACT2.ccPick = function(a){ answerCC(+a.getAttribute("data-i"), a); };
+ACT2.ccNext = function(){ if(CC) openCC(ccPick({on:CC.on, l:CC.on && !scenarioById(CC.on) ? null : CC.c.l, langs:CC.on && !scenarioById(CC.on) ? meetupLangs(CC.on) : null, not:CC.c.id}), CC.on); };
+ACT2.ccDaily = function(){ openCC(ccDaily()); };
+
+/* ---------- Brio, the desk pet ---------- */
+if(prefs.pet == null) prefs.pet = true;
+var pet = {el:null, sig:"", shown:0, timer:0, open:false, pip:null, drag:null};
+function petTasks(){
+  var txp = todayXP(), d = deckStats(), today = dayKey();
+  var practised = practiceLog.some(function(r){ return dayKey(new Date(r.date)) === today; });
+  return [
+    {k:"goal", done:txp >= profile.daily, label:txp >= profile.daily ? t("petGoalDone") : t("petGoal",{n:profile.daily - txp}), say:t("petGoal",{n:profile.daily - txp})},
+    {k:"review", done:d.due === 0, label:d.due ? reviewLabel(d.due) : t("petReviewDone"), say:d.due ? reviewLabel(d.due) + " 🃏" : ""},
+    {k:"culture", done:ccDailyDone(), label:t("petCulture"), say:t("petSayCulture")},
+    {k:"practice", done:practised, label:t("petPractice"), say:t("petSayPractice")}
+  ];
+}
+function petState(){
+  var ts = petTasks(), left = ts.filter(function(x){ return !x.done; }), late = new Date().getHours() >= 19;
+  if(!left.length) return {tasks:ts, left:0, mood:"wink", text:t("petAllDone")};
+  return {tasks:ts, left:left.length, mood:late ? "wow" : "happy", text:(late ? t("petLate") + " " : "") + left[0].say};
+}
+function petVisible(){
+  return !!(profile && prefs.pet && prefs.petSnooze !== dayKey() && !pet.pip && !$("#onbRoot").firstChild && !$("#playerRoot").firstChild);
+}
+function petBuild(){
+  var el = document.createElement("div");
+  el.className = "pet"; el.id = "pet"; el.hidden = true;
+  el.innerHTML = '<div class="pet-bub" role="status" hidden><span></span><button class="pet-x" type="button" aria-label="' + esc(t("close")) + '">×</button></div>' +
+    '<div class="pet-panel" hidden></div>' +
+    '<button class="pet-body" type="button" aria-label="' + esc(t("petAria")) + '" aria-expanded="false"><span class="pet-svg"></span><i class="pet-dot" hidden></i></button>';
+  document.body.appendChild(el);
+  pet.el = el;
+  $(".pet-x", el).addEventListener("click", function(){ petHush(); });
+  var body = $(".pet-body", el);
+  body.addEventListener("pointerdown", function(e){
+    pet.drag = {x:e.clientX, y:e.clientY, moved:false, r:el.getBoundingClientRect()};
+    try{ body.setPointerCapture(e.pointerId); }catch(err){}
+  });
+  body.addEventListener("pointermove", function(e){
+    var d = pet.drag; if(!d) return;
+    var dx = e.clientX - d.x, dy = e.clientY - d.y;
+    if(!d.moved && Math.abs(dx) + Math.abs(dy) < 6) return;
+    d.moved = true; el.classList.add("dragging");
+    petPlace(d.r.left + dx, d.r.top + dy);
+  });
+  body.addEventListener("pointerup", function(){
+    var d = pet.drag; pet.drag = null; el.classList.remove("dragging");
+    if(!d) return;
+    if(d.moved){ var r = el.getBoundingClientRect(); prefs.petPos = {x:r.left / innerWidth, y:r.top / innerHeight}; store.set("prefs", prefs); }
+    else petToggle();
+  });
+  window.addEventListener("resize", petRestore);
+  petRestore();
+}
+function petPlace(x, y){
+  var el = pet.el, w = el.offsetWidth || 96, h = el.offsetHeight || 96;
+  x = clamp(x, 6, innerWidth - w - 6); y = clamp(y, 6, innerHeight - h - 6);
+  el.style.left = x + "px"; el.style.top = y + "px"; el.style.right = "auto"; el.style.bottom = "auto";
+  el.classList.toggle("left-side", x + w / 2 < innerWidth / 2);
+  el.classList.toggle("top-side", y + h / 2 < innerHeight / 2);
+}
+function petRestore(){
+  var p = prefs.petPos;
+  if(p && pet.el) petPlace(p.x * innerWidth, p.y * innerHeight);
+}
+function petSay(text, ms){
+  if(!pet.el || pet.open) return;
+  var b = $(".pet-bub", pet.el);
+  $("span", b).textContent = text; b.hidden = false;
+  b.style.animation = "none"; void b.offsetWidth; b.style.animation = "";
+  clearTimeout(pet.timer); pet.timer = setTimeout(function(){ b.hidden = true; }, ms || 8000);
+  pet.shown = Date.now();
+}
+function petHush(){ if(pet.el){ $(".pet-bub", pet.el).hidden = true; } }
+function petHop(){ var s = pet.el && $(".pet-svg .mascot", pet.el); if(!s) return; s.classList.remove("jump"); void s.offsetWidth; s.classList.add("jump"); }
+function petToggle(){
+  pet.open = !pet.open;
+  var p = $(".pet-panel", pet.el);
+  $(".pet-body", pet.el).setAttribute("aria-expanded", String(pet.open));
+  if(pet.open){ petHush(); petPanel(); p.hidden = false; sound("pop"); }
+  else p.hidden = true;
+}
+function petPanel(){
+  var st = petState(), pip = "documentPictureInPicture" in window;
+  $(".pet-panel", pet.el).innerHTML = '<div class="row"><b>' + esc(t("petTodayH")) + '</b><span class="spacer"></span><span class="badge ' + (st.left ? "a" : "t") + '">' + (4 - st.left) + " / 4</span></div>" +
+    (!st.left || new Date().getHours() >= 19 ? '<p class="small muted">' + esc(st.text) + "</p>" : "") +
+    '<div class="pet-tasks">' + st.tasks.map(function(x){
+      return '<button class="pet-task' + (x.done ? " done" : "") + '" data-act="petGo" data-k="' + x.k + '"><span class="tick">' + (x.done ? "✓" : "") + "</span><span>" + esc(x.label) + "</span>" + (x.done ? "" : "<span class=\"go\">›</span>") + "</button>";
+    }).join("") + "</div>" +
+    (pip ? '<button class="btn sm block" data-act="petPop">🖥️ ' + esc(t("petPop")) + '</button><p class="tiny muted">' + esc(t("petPopTip")) + "</p>" : "") +
+    '<button class="link small" data-act="petSnooze">' + esc(t("petHideToday")) + "</button>";
+}
+function petGo(k){
+  if(pet.open) petToggle();
+  if(k === "goal") startLesson({id:"daily-" + dayKey(), l:focusLang(), title:t("startDaily"), items:dailyItems()});
+  else if(k === "review"){ if(deckStats().due) startReview(); else go("#/learn/deck"); }
+  else if(k === "culture") openCC(ccDaily());
+  else if(k === "practice") go("#/practice");
+}
+/* Runs every few seconds: shows or hides Brio, and speaks when something changed. */
+function petTick(force){
+  if(!pet.el) return;
+  var vis = petVisible();
+  pet.el.hidden = !vis;
+  if(!profile) return;
+  var st = petState(), sig = st.tasks.map(function(x){ return x.done ? 1 : 0; }).join("") + st.text;
+  var svg = $(".pet-svg", pet.el);
+  if(svg.getAttribute("data-mood") !== st.mood){ svg.innerHTML = mascot(st.mood, 84); svg.setAttribute("data-mood", st.mood); }
+  var dot = $(".pet-dot", pet.el); dot.hidden = !st.left; dot.textContent = st.left;
+  if(pet.pip) drawPip(st);
+  if(sig !== pet.sig){
+    var before = pet.sig; pet.sig = sig;
+    if(pet.open) petPanel();
+    if(vis && before && (force || before.slice(0, 4) !== sig.slice(0, 4))){ petSay(st.text); petHop(); }
+    return;
+  }
+  if(vis && st.left && Date.now() - pet.shown > 5 * 60000){ petSay(st.text); petHop(); }
+}
+function petStart(){
+  if(!pet.el) petBuild();
+  pet.sig = "";
+  petTick();
+  pet.shown = Date.now();
+  setTimeout(function(){ if(petVisible()){ var st = petState(); pet.sig = ""; petTick(); petSay(st.text); petHop(); } }, 2500);
+  setInterval(petTick, 2000);
+}
+
+/* Pop Brio out into a small always-on-top window on the desktop (Document Picture-in-Picture, Chrome and Edge). */
+var PIP_CSS = "*{box-sizing:border-box}body{margin:0;font:600 14px/1.35 system-ui,-apple-system,'Segoe UI',sans-serif;background:#fbf7f1;color:#1f1b3d;display:flex;flex-direction:column;align-items:center;gap:8px;padding:12px;height:100vh;overflow:hidden}" +
+  "body.dark{background:#0e0d1f;color:#f4f1ff}.bub{background:#fff;border:1px solid #ebe3d6;border-radius:16px;padding:8px 12px;text-align:center;box-shadow:0 8px 24px -12px rgba(0,0,0,.3)}body.dark .bub{background:#18172f;border-color:#2f2c52}" +
+  ".mascot{overflow:visible}.mascot .body{transform-origin:50% 90%;animation:breathe 3.4s ease-in-out infinite}.mascot .eye{transform-box:fill-box;transform-origin:center;animation:blink 4.6s infinite}" +
+  "@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}" +
+  "ul{list-style:none;margin:0;padding:0;font-size:12px;width:100%}li{padding:2px 0;opacity:.85}li.ok{text-decoration:line-through;opacity:.5}" +
+  "button{border:0;border-radius:999px;padding:8px 14px;font:800 13px system-ui,sans-serif;color:#fff;background:linear-gradient(90deg,#ff6b57,#7b5cff);cursor:pointer}";
+function drawPip(st){
+  var d = pet.pip && pet.pip.document; if(!d) return;
+  st = st || petState();
+  d.body.className = document.documentElement.getAttribute("data-theme") === "dark" ? "dark" : "";
+  var key = st.mood + st.text + st.tasks.map(function(x){ return x.done ? 1 : 0; }).join("");
+  if(d.body.getAttribute("data-k") === key) return;
+  d.body.setAttribute("data-k", key);
+  d.body.innerHTML = '<div class="bub">' + esc(st.text) + "</div>" + mascot(st.mood, 96) +
+    "<ul>" + st.tasks.map(function(x){ return '<li class="' + (x.done ? "ok" : "") + '">' + (x.done ? "✓ " : "• ") + esc(x.label) + "</li>"; }).join("") + "</ul>" +
+    '<button type="button" data-pip="open">' + esc(t("petOpenApp")) + "</button>";
+}
+function petPop(){
+  if(!("documentPictureInPicture" in window)){ toast(t("petNoPip")); return; }
+  window.documentPictureInPicture.requestWindow({width:240, height:300}).then(function(w){
+    pet.pip = w;
+    if(pet.open) petToggle();
+    var s = w.document.createElement("style"); s.textContent = PIP_CSS; w.document.head.appendChild(s);
+    w.document.title = "Brio · SlangBridge";
+    drawPip();
+    w.document.body.addEventListener("click", function(e){ if(e.target.closest("[data-pip]")){ try{ window.focus(); }catch(err){} } });
+    w.addEventListener("pagehide", function(){ pet.pip = null; petTick(); });
+    petTick();
+  }).catch(function(){ toast(t("petNoPip")); });
+}
+
+/* Settings: switch Brio on or off */
+var renderProfileV3 = renderProfile;
+renderProfile = function(){
+  renderProfileV3();
+  var snd = $('#page-profile [data-act="togSound"]'); if(!snd) return;
+  var row = snd.closest(".set-row"), div = document.createElement("div");
+  div.className = "set-row";
+  div.innerHTML = '<div class="lab"><b>🐾 ' + esc(t("petSetting")) + "</b><span>" + esc(t("petSettingSub")) + "</span></div>" + sw(prefs.pet && prefs.petSnooze !== dayKey(), "togPet");
+  row.parentNode.insertBefore(div, row.nextSibling);
+};
+ACT2.togPet = function(a){
+  var on = !(prefs.pet && prefs.petSnooze !== dayKey());
+  prefs.pet = on; prefs.petSnooze = ""; store.set("prefs", prefs);
+  a.setAttribute("aria-checked", String(on));
+  petTick(); if(on){ petSay(petState().text); petHop(); }
+};
+ACT2.petGo = function(a){ petGo(a.getAttribute("data-k")); };
+ACT2.petPop = function(){ petPop(); };
+ACT2.petSnooze = function(){ prefs.petSnooze = dayKey(); store.set("prefs", prefs); if(pet.open) petToggle(); petTick(); toast(t("petHidden")); };
+
 start();
+petStart();
 
 })();
 </script>
